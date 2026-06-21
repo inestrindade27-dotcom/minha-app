@@ -1,0 +1,1203 @@
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --beige: #d8c0ac;
+  --beige-light: #e2d1c6;
+  --beige-accent: #c8b29f;
+  --header-bg: rgba(216, 192, 172, 0.78);
+  --max-width: 1512px;
+  --font-body: "Inter", sans-serif;
+  --font-display: "Instrument Serif", serif;
+  --font-hand: "Caveat", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(6px);
+  height: 100px;
+}
+
+.site-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__logo img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.site-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.site-nav a {
+  font-size: 24px;
+  transition: opacity 0.2s;
+}
+
+.site-nav a:hover {
+  opacity: 0.7;
+}
+
+.site-nav a.is-active {
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border-radius: 40px;
+  font-family: var(--font-body);
+  font-size: 36px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.15s;
+  background: var(--header-bg);
+  color: var(--black);
+}
+
+.btn:hover {
+  background: var(--beige);
+  transform: translateY(-1px);
+}
+
+.btn--accent {
+  background: var(--beige-accent);
+}
+
+.btn--accent:hover {
+  background: var(--beige);
+}
+
+.btn--back {
+  font-size: 36px;
+  padding: 10px 40px;
+  min-width: 200px;
+}
+
+/* Wave divider */
+.wave-divider {
+  width: 100%;
+  line-height: 0;
+  margin-top: -1px;
+}
+
+.wave-divider svg {
+  width: 100%;
+  height: 60px;
+}
+
+.wave-divider--beige svg path {
+  fill: var(--beige-light);
+}
+
+.wave-divider--white svg path {
+  fill: var(--white);
+}
+
+/* Homepage hero */
+.hero {
+  position: relative;
+  padding-top: 100px;
+}
+
+.hero__banner {
+  width: 100%;
+  height: clamp(280px, 42vw, 637px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8vw, 128px);
+  font-weight: 400;
+  padding: 48px 48px 64px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Sections */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 48px 100px;
+}
+
+.section__title {
+  font-size: 40px;
+  font-weight: 400;
+  margin-bottom: 48px;
+}
+
+.section--beige {
+  background: var(--beige-light);
+  max-width: none;
+}
+
+.section--beige .section__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 48px 100px;
+}
+
+/* About team */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  text-align: center;
+}
+
+.team-member__photo {
+  width: 260px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 24px;
+}
+
+.team-member__name {
+  font-size: 40px;
+  margin-bottom: 32px;
+}
+
+/* Projects */
+.projects-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.projects-layout__easel {
+  max-width: 400px;
+  justify-self: start;
+}
+
+.projects-layout__preview {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.project-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.project-buttons .btn {
+  width: 100%;
+  font-size: clamp(22px, 2.5vw, 36px);
+  padding: 20px 24px;
+}
+
+.project-buttons .btn:first-child {
+  grid-column: 1;
+  justify-self: start;
+  max-width: 420px;
+}
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.service-card {
+  background: var(--beige);
+  border-radius: 68px;
+  padding: 40px 32px 48px;
+  min-height: 555px;
+}
+
+.service-card__title {
+  font-size: 40px;
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--black);
+}
+
+.service-card__list {
+  font-size: 30px;
+  line-height: 1.6;
+}
+
+.service-card__list li {
+  margin-bottom: 8px;
+}
+
+.service-card__list li::before {
+  content: "– ";
+}
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  text-align: center;
+}
+
+.contact-item__icon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto 24px;
+}
+
+.contact-item__text {
+  font-size: 40px;
+}
+
+/* Profile page */
+.page-profile {
+  background: var(--beige-light);
+  min-height: 100vh;
+  padding-top: 100px;
+}
+
+.profile-layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 64px;
+  min-height: calc(100vh - 100px);
+}
+
+.profile-sidebar {
+  position: relative;
+}
+
+.profile-sidebar__panel {
+  background: var(--beige-accent);
+  border-radius: 267px;
+  width: 100%;
+  height: 908px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.profile-sidebar__content {
+  position: relative;
+  z-index: 1;
+  padding: 112px 40px 40px;
+  text-align: center;
+}
+
+.profile-sidebar__photo {
+  width: 351px;
+  height: 342px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 24px;
+}
+
+.profile-sidebar__nickname {
+  font-family: var(--font-hand);
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.profile-main {
+  padding-top: 24px;
+}
+
+.profile-main__header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 48px;
+}
+
+.profile-main__name {
+  font-size: 96px;
+  margin-bottom: 16px;
+}
+
+.profile-main__instagram {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 32px;
+  margin-bottom: 48px;
+}
+
+.profile-main__instagram svg {
+  width: 32px;
+  height: 32px;
+}
+
+.profile-main__age {
+  display: inline-block;
+  background: var(--beige-accent);
+  border-radius: 20px;
+  padding: 12px 32px;
+  font-size: 36px;
+  margin-bottom: 32px;
+}
+
+.profile-main__bio {
+  font-size: 36px;
+  line-height: 1.5;
+  margin-bottom: 48px;
+  max-width: 763px;
+}
+
+.profile-main__bio p + p {
+  margin-top: 16px;
+}
+
+.profile-interests {
+  border-top: 1px solid var(--black);
+  padding-top: 32px;
+}
+
+.profile-interests__title {
+  font-size: 32px;
+  color: var(--beige-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 32px;
+}
+
+.interest-pills {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.interest-pill {
+  background: var(--beige-accent);
+  border-radius: 40px;
+  padding: 24px 40px;
+  font-size: 32px;
+  min-width: 180px;
+  text-align: center;
+}
+
+.interest-pill--wide {
+  min-width: 223px;
+}
+
+.interest-pill--last {
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+/* Gallery page */
+.page-gallery {
+  background: var(--beige-light);
+  min-height: 100vh;
+  padding-top: 100px;
+}
+
+.gallery-header {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.option-switcher {
+  display: flex;
+  background: var(--white);
+  border-radius: 40px;
+  padding: 8px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.option-switcher a {
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: clamp(18px, 2vw, 36px);
+  transition: background 0.2s;
+  white-space: nowrap;
+  background: var(--white);
+}
+
+.option-switcher a:hover:not(.is-active) {
+  background: var(--beige);
+}
+
+.option-switcher a.is-active {
+  background: var(--beige-accent);
+}
+
+.info-panel {
+  max-width: var(--max-width);
+  margin: 0 auto 47px;
+  padding: 0 48px;
+}
+
+.info-panel__box {
+  background: var(--beige);
+  border-radius: 34px;
+  padding: 48px;
+}
+
+.info-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.info-panel__grid--2x2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.info-panel__heading {
+  font-size: 30px;
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.info-panel__content {
+  font-size: 30px;
+  line-height: 1.6;
+}
+
+.info-panel__content li::before {
+  content: "– ";
+}
+
+.info-panel__content li {
+  margin-bottom: 6px;
+}
+
+/* Artwork grid — spacing from Figma frames 91:52, 116:127, 116:136 */
+.artwork-grid {
+  margin: 0 auto;
+  display: grid;
+  align-items: start;
+  justify-items: start;
+}
+
+.artwork-grid--pintura {
+  max-width: 1493px;
+  padding: 0 60px 106px 89px;
+  gap: 73px 101px;
+  grid-template-columns: minmax(280px, 494px) 1fr;
+}
+
+.artwork-grid--pintura .artwork-card--mona {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.artwork-grid--pintura .artwork-card--noite,
+.artwork-grid--pintura .artwork-card--persistence {
+  grid-column: 2;
+}
+
+.artwork-grid--pintura .artwork-card--noite {
+  grid-row: 1;
+  margin-top: 58px;
+}
+
+.artwork-grid--pintura .artwork-card--persistence {
+  grid-row: 2;
+  margin-top: -20px;
+}
+
+.artwork-grid--pintura .artwork-card--grito {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.artwork-grid--pintura .artwork-card--guernica {
+  grid-row: 3;
+}
+
+.artwork-grid--pintura .artwork-card--seia {
+  grid-row: 4;
+}
+
+.artwork-grid--pintura .artwork-card--guernica,
+.artwork-grid--pintura .artwork-card--seia {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.artwork-grid--escultura {
+  max-width: 1493px;
+  padding: 0 60px 100px 16px;
+  gap: 73px 38px;
+  grid-template-columns: minmax(280px, 733px) minmax(280px, 544px);
+}
+
+.artwork-grid--escultura .artwork-card--venus {
+  grid-column: 2;
+  margin-top: 130px;
+  max-width: 544px;
+}
+
+.artwork-grid--escultura .artwork-card--pensador {
+  grid-column: 1;
+  max-width: 644px;
+}
+
+.artwork-grid--escultura .artwork-card--david {
+  grid-column: 2;
+  max-width: 546px;
+}
+
+.artwork-grid--escultura .artwork-card--sementes,
+.artwork-grid--escultura .artwork-card--pieta {
+  grid-column: 1 / -1;
+}
+
+.artwork-grid--escultura .artwork-card--vasso {
+  max-width: 733px;
+}
+
+.artwork-grid--escultura .artwork-card--sementes {
+  max-width: 831px;
+}
+
+.artwork-grid--escultura .artwork-card--pieta {
+  justify-self: center;
+}
+
+.artwork-grid--fotografia {
+  max-width: 1512px;
+  padding: 0 110px 73px 75px;
+  gap: 73px 38px;
+  grid-template-columns: 584px 872px;
+}
+
+.artwork-grid--fotografia .artwork-card--citizen,
+.artwork-grid--fotografia .artwork-card--mae {
+  grid-column: 1;
+}
+
+.artwork-grid--fotografia .artwork-card--lua,
+.artwork-grid--fotografia .artwork-card--lista {
+  grid-column: 2;
+}
+
+.artwork-grid--fotografia .artwork-card--citizen {
+  width: 520px;
+}
+
+.artwork-grid--fotografia .artwork-card--lua {
+  width: 872px;
+}
+
+.artwork-grid--fotografia .artwork-card--mae {
+  width: 622px;
+}
+
+.artwork-grid--fotografia .artwork-card--lista {
+  width: 652px;
+}
+
+.artwork-grid--fotografia .artwork-card--godfather {
+  width: 646px;
+}
+
+.artwork-grid--fotografia .artwork-card--migrante {
+  width: 584px;
+}
+
+.artwork-grid--fotografia .artwork-card--godfather {
+  margin-top: 14px;
+}
+
+.artwork-grid--fotografia .artwork-card--lua {
+  margin-top: 24px;
+}
+
+.artwork-grid--fotografia .artwork-card--mae {
+  margin-top: 26px;
+}
+
+/* Figma mae/lista: 39px vertical top offset; 53px clear gap between card edges */
+.artwork-grid--fotografia .artwork-card--mae + .artwork-card--lista {
+  margin-top: 65px;
+  margin-left: 53px;
+}
+
+.artwork-card {
+  cursor: pointer;
+  width: 100%;
+  position: relative;
+}
+
+.artwork-card__inner {
+  position: absolute;
+  inset: 0;
+}
+
+.artwork-card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.artwork-card__face--front {
+  z-index: 1;
+}
+
+.artwork-card__face--back {
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 0 26px 26px;
+  transition:
+    opacity 300ms cubic-bezier(0.42, 0, 0.58, 1),
+    visibility 0s linear 300ms;
+}
+
+.artwork-card.is-flipped .artwork-card__face--back {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 300ms cubic-bezier(0.42, 0, 0.58, 1),
+    visibility 0s linear 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .artwork-card:hover .artwork-card__face--back {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 300ms cubic-bezier(0.42, 0, 0.58, 1),
+      visibility 0s linear 0s;
+  }
+}
+
+.artwork-card__back-image {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 67%;
+  max-height: calc(100% - 38px - 26px);
+  aspect-ratio: 332 / 494;
+  border-radius: 34px;
+  overflow: hidden;
+}
+
+.artwork-card__back-image--wide {
+  width: 75%;
+  aspect-ratio: 507 / 402;
+}
+
+.artwork-card__back-image--landscape {
+  width: 80%;
+  aspect-ratio: 804 / 358;
+  max-height: calc(100% - 38px - 26px);
+}
+
+.artwork-card__back-image--square {
+  width: 71%;
+  aspect-ratio: 1;
+  max-height: calc(100% - 38px - 26px);
+}
+
+.artwork-card__back-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artwork-card__meta {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  z-index: 1;
+  font-size: 36px;
+  line-height: 1.4;
+}
+
+/* Detail view text position — Figma Variante 2 (text y / card height) */
+.artwork-card--mona .artwork-card__meta { top: 77.45%; }
+.artwork-card--seia .artwork-card__meta { top: calc(76.43% - 14px); }
+.artwork-card--pensador .artwork-card__meta { top: 79.93%; }
+.artwork-card--godfather .artwork-card__meta { top: 80.29%; }
+.artwork-card--lua .artwork-card__meta { top: 82.00%; }
+.artwork-card--lista .artwork-card__meta { top: 83.52%; }
+
+/* Detail view — Figma vertical stack (image above description) */
+.artwork-card--noite .artwork-card__face--back,
+.artwork-card--grito .artwork-card__face--back,
+.artwork-card--guernica .artwork-card__face--back,
+.artwork-card--vasso .artwork-card__face--back {
+  display: flex;
+  flex-direction: column;
+  padding: 38px 26px 0;
+}
+
+.artwork-card--noite .artwork-card__face--back { gap: 16px; }
+.artwork-card--grito .artwork-card__face--back {
+  padding: 30px 22px 0;
+  gap: 20px;
+}
+.artwork-card--guernica .artwork-card__face--back { gap: 11px; }
+.artwork-card--vasso .artwork-card__face--back { gap: 32px; }
+
+.artwork-card--noite .artwork-card__back-image,
+.artwork-card--grito .artwork-card__back-image,
+.artwork-card--guernica .artwork-card__back-image,
+.artwork-card--vasso .artwork-card__back-image {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin: 0 auto;
+  max-height: none;
+  flex-shrink: 0;
+}
+
+.artwork-card--noite .artwork-card__back-image {
+  width: 67%;
+  aspect-ratio: 507 / 402;
+}
+
+.artwork-card--grito .artwork-card__back-image {
+  width: 68.5%;
+  aspect-ratio: 323 / 409;
+}
+
+.artwork-card--guernica .artwork-card__back-image {
+  width: 66.4%;
+  aspect-ratio: 804 / 358;
+}
+
+.artwork-card--vasso .artwork-card__back-image {
+  width: 69.3%;
+  aspect-ratio: 508 / 485;
+}
+
+.artwork-card--noite .artwork-card__meta,
+.artwork-card--guernica .artwork-card__meta,
+.artwork-card--vasso .artwork-card__meta {
+  position: relative;
+  top: auto;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.artwork-card--grito .artwork-card__meta {
+  position: relative;
+  top: auto;
+  margin: 6px 0 0;
+  flex-shrink: 0;
+}
+
+/* Detail view — Figma absolute metadata placement */
+.artwork-card--persistence .artwork-card__face--back,
+.artwork-card--mae .artwork-card__face--back,
+.artwork-card--venus .artwork-card__face--back,
+.artwork-card--david .artwork-card__face--back,
+.artwork-card--pieta .artwork-card__face--back,
+.artwork-card--migrante .artwork-card__face--back,
+.artwork-card--sementes .artwork-card__face--back,
+.artwork-card--citizen .artwork-card__face--back {
+  display: block;
+  padding: 0 26px 26px;
+}
+
+.artwork-card--persistence .artwork-card__face--back {
+  overflow: visible;
+}
+
+.artwork-card--persistence .artwork-card__back-image,
+.artwork-card--mae .artwork-card__back-image,
+.artwork-card--venus .artwork-card__back-image,
+.artwork-card--david .artwork-card__back-image,
+.artwork-card--pieta .artwork-card__back-image,
+.artwork-card--migrante .artwork-card__back-image,
+.artwork-card--sementes .artwork-card__back-image,
+.artwork-card--citizen .artwork-card__back-image {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.artwork-card--persistence .artwork-card__back-image {
+  width: 65.2%;
+  aspect-ratio: 536.65 / 388;
+  max-height: calc(76.64% - 78px);
+}
+
+.artwork-card--mae .artwork-card__back-image {
+  width: 73.9%;
+  aspect-ratio: 460 / 598;
+  max-height: calc(82.51% - 20px - 72px);
+}
+
+.artwork-card--venus .artwork-card__back-image {
+  width: 74.3%;
+  aspect-ratio: 404 / 759;
+  max-height: calc(77.95% - 54px);
+}
+
+.artwork-card--david .artwork-card__back-image {
+  width: 72.6%;
+  aspect-ratio: 414 / 663;
+  max-height: calc(82.21% - 53px);
+}
+
+.artwork-card--pieta .artwork-card__back-image {
+  width: 82.9%;
+  aspect-ratio: 1159 / 772;
+  max-height: calc(83.55% - 24px - 71px);
+}
+
+.artwork-card--migrante .artwork-card__back-image {
+  width: 75.5%;
+  aspect-ratio: 441 / 694;
+  max-height: calc(82.28% - 63px);
+}
+
+.artwork-card--sementes .artwork-card__back-image {
+  width: 74%;
+  aspect-ratio: 733 / 550;
+  max-height: calc(79.92% - 20px - 59px);
+}
+
+.artwork-card--citizen .artwork-card__back-image {
+  width: 81.15%;
+  aspect-ratio: 422 / 634;
+  max-height: calc(83.03% - 61px);
+}
+
+.artwork-card--persistence .artwork-card__meta { top: calc(76.64% - 26px); }
+.artwork-card--mae .artwork-card__meta { top: calc(82.51% - 20px); }
+.artwork-card--venus .artwork-card__meta { top: 77.95%; }
+.artwork-card--david .artwork-card__meta { top: 82.21%; }
+.artwork-card--pieta .artwork-card__meta { top: calc(83.55% - 24px); }
+.artwork-card--migrante .artwork-card__meta { top: 82.28%; }
+.artwork-card--sementes .artwork-card__meta { top: calc(79.92% - 20px); }
+.artwork-card--citizen .artwork-card__meta { top: calc(83.03% - 8px); }
+
+.artwork-card--persistence .artwork-card__meta,
+.artwork-card--mae .artwork-card__meta,
+.artwork-card--venus .artwork-card__meta,
+.artwork-card--david .artwork-card__meta,
+.artwork-card--pieta .artwork-card__meta,
+.artwork-card--migrante .artwork-card__meta,
+.artwork-card--sementes .artwork-card__meta,
+.artwork-card--citizen .artwork-card__meta {
+  position: absolute;
+  margin: 0;
+}
+
+.artwork-card__face--front img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 34px;
+}
+
+/* Figma dimensions per artwork */
+.artwork-card--mona {
+  aspect-ratio: 494 / 714;
+  max-width: 494px;
+}
+
+.artwork-card--mona .artwork-card__face--front img {
+  object-fit: cover;
+  object-position: center 3%;
+  background: var(--white);
+}
+
+.artwork-card--pensador .artwork-card__back-image {
+  width: 72%;
+  aspect-ratio: 440 / 660;
+  max-height: calc(79.93% - 61px);
+}
+
+.artwork-card--godfather .artwork-card__back-image {
+  width: 73.37%;
+  aspect-ratio: 474 / 711;
+  max-height: calc(80.29% - 63px);
+}
+
+.artwork-card--lua .artwork-card__back-image--square {
+  width: 75%;
+  aspect-ratio: 657 / 657;
+  max-height: calc(100% - 38px - 26px);
+}
+
+.artwork-card--lista .artwork-card__back-image {
+  width: 75%;
+  aspect-ratio: 488 / 723;
+  max-height: calc(100% - 38px - 26px);
+}
+
+.artwork-card--noite {
+  aspect-ratio: 749 / 597;
+}
+
+.artwork-card--grito {
+  aspect-ratio: 491 / 615;
+  max-width: 491px;
+}
+
+.artwork-card--persistence {
+  aspect-ratio: 823 / 591;
+}
+
+.artwork-card--guernica {
+  aspect-ratio: 1200 / 539;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.artwork-card--seia {
+  aspect-ratio: 1217 / 630;
+  max-width: 1217px;
+  margin: 0 auto;
+}
+
+.artwork-card--vasso {
+  aspect-ratio: 733 / 700;
+}
+
+.artwork-card--venus {
+  aspect-ratio: 544 / 1023;
+}
+
+.artwork-card--pensador {
+  aspect-ratio: 644 / 957;
+  max-width: 644px;
+}
+
+.artwork-card--david {
+  aspect-ratio: 546 / 878;
+}
+
+.artwork-card--sementes {
+  aspect-ratio: 831 / 702;
+  max-width: 831px;
+}
+
+.artwork-card--pieta {
+  aspect-ratio: 1386 / 926;
+  max-width: 1386px;
+  margin: 0 auto;
+}
+
+.artwork-card--migrante {
+  aspect-ratio: 584 / 920;
+}
+
+.artwork-card--godfather {
+  aspect-ratio: 646 / 964;
+}
+
+.artwork-card--citizen {
+  aspect-ratio: 520 / 837;
+  max-width: 520px;
+}
+
+.artwork-card--lua {
+  aspect-ratio: 872 / 873;
+}
+
+.artwork-card--mae {
+  aspect-ratio: 622 / 812;
+  max-width: 622px;
+}
+
+.artwork-card--lista {
+  aspect-ratio: 652 / 965;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .team-grid,
+  .services-grid,
+  .contact-grid,
+  .projects-layout,
+  .info-panel__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-sidebar__panel {
+    height: 600px;
+    border-radius: 120px;
+  }
+
+  .artwork-grid--pintura,
+  .artwork-grid--escultura,
+  .artwork-grid--fotografia {
+    grid-template-columns: 1fr;
+  }
+
+  .artwork-grid--pintura .artwork-card--mona,
+  .artwork-grid--pintura .artwork-card--noite,
+  .artwork-grid--pintura .artwork-card--persistence,
+  .artwork-grid--pintura .artwork-card--grito,
+  .artwork-grid--pintura .artwork-card--guernica,
+  .artwork-grid--pintura .artwork-card--seia {
+    grid-row: auto;
+  }
+
+  .artwork-grid--pintura .artwork-card--noite,
+  .artwork-grid--pintura .artwork-card--persistence,
+  .artwork-grid--pintura .artwork-card--guernica,
+  .artwork-grid--pintura .artwork-card--seia,
+  .artwork-grid--escultura .artwork-card--sementes,
+  .artwork-grid--escultura .artwork-card--pieta,
+  .artwork-grid--fotografia .artwork-card--citizen,
+  .artwork-grid--fotografia .artwork-card--lua,
+  .artwork-grid--fotografia .artwork-card--mae,
+  .artwork-grid--fotografia .artwork-card--lista {
+    grid-column: 1;
+  }
+
+  .artwork-grid--pintura .artwork-card--noite,
+  .artwork-grid--pintura .artwork-card--persistence,
+  .artwork-grid--pintura .artwork-card--grito,
+  .artwork-grid--escultura .artwork-card--vasso,
+  .artwork-grid--escultura .artwork-card--venus,
+  .artwork-grid--escultura .artwork-card--pensador,
+  .artwork-grid--escultura .artwork-card--david,
+  .artwork-grid--escultura .artwork-card--sementes,
+  .artwork-grid--fotografia .artwork-card--citizen,
+  .artwork-grid--fotografia .artwork-card--lua,
+  .artwork-grid--fotografia .artwork-card--mae,
+  .artwork-grid--fotografia .artwork-card--lista,
+  .artwork-grid--fotografia .artwork-card--godfather,
+  .artwork-grid--fotografia .artwork-card--migrante {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+  }
+
+  .artwork-grid--fotografia .artwork-card--mae + .artwork-card--lista {
+    margin-top: 39px;
+  }
+
+  .artwork-grid--pintura .artwork-card--guernica,
+  .artwork-grid--pintura .artwork-card--seia,
+  .artwork-grid--escultura .artwork-card--pieta {
+    justify-self: start;
+  }
+
+  .artwork-card--mona .artwork-card__face--front img {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .site-nav a {
+    font-size: 18px;
+  }
+
+  .section,
+  .section--beige .section__inner,
+  .gallery-header,
+  .info-panel,
+  .artwork-grid,
+  .profile-layout {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero__title {
+    padding: 32px 24px;
+  }
+
+  .profile-main__name {
+    font-size: 56px;
+  }
+
+  .btn {
+    font-size: 24px;
+    padding: 12px 24px;
+  }
+
+  .option-switcher a {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
+}
